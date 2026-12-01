@@ -1779,5 +1779,93 @@
       "The View from Category Theory - Topoi",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>Topos Theory and ZFC</span>"
     ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html",
+    "href": "notes/derivations-to-terms.html",
+    "title": "From Derivations to Terms",
+    "section": "",
+    "text": "Where we are\nThe computability unit left three facts about formal proof:\nThe question for today: what should the trusted core of a proof checker look like, and in what language should proofs be written? A foundation for a checker should provide four things:",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#where-we-are",
+    "href": "notes/derivations-to-terms.html#where-we-are",
+    "title": "From Derivations to Terms",
+    "section": "",
+    "text": "Checking is decidable. For decidable \\(\\Gamma\\), the relation \\(\\mathrm{Prf}_\\Gamma(d, \\varphi)\\), “\\(d\\) is a derivation of \\(\\varphi\\) from \\(\\Gamma\\)”, is decidable, even primitive recursive.\nProvability is only r.e. \\(\\mathrm{Thm}_T = \\{ \\varphi : \\exists d\\, \\mathrm{Prf}_T(d, \\varphi) \\}\\) is \\(\\Sigma_1\\). For consistent \\(T \\supseteq Q\\) it is creative, hence undecidable (Church, Gödel).\nSemantics is out of reach. By Rice’s theorem, no nontrivial property of the function a program computes is decidable, including “this program is a correct proof checker”.\n\n\n\nDecidable certificates. Checking a proof is mechanical. Every standard foundation has this; it is the floor, not the goal.\nA small trusted core. Few primitive rules, so the code everyone must trust can be audited, or even verified.\nProofs at human scale. Definitions, structures and automation must make real mathematics feasible to write down.\nReadable statements. A human must be able to tell what was actually proved (Pollack’s question).",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#zfc-as-written-vs.-zfc-as-checked",
+    "href": "notes/derivations-to-terms.html#zfc-as-written-vs.-zfc-as-checked",
+    "title": "From Derivations to Terms",
+    "section": "ZFC as written vs. ZFC as checked",
+    "text": "ZFC as written vs. ZFC as checked\nA mathematician writes: “Let \\(G\\) be a group and \\(g \\in G\\). Then \\(g \\cdot g^{-1} = e\\).” A checker for ZFC sees only sets. “\\(G\\) is a group” unfolds to \\(\\exists S\\, \\exists m\\, \\exists e\\, (G = ((S, m), e) \\wedge \\dots)\\), with ordered pairs coded as \\((a, b) := \\{\\{a\\}, \\{a, b\\}\\}\\), functions as sets of pairs, and numbers as von Neumann ordinals.\nThe encoding produces junk theorems. With von Neumann numerals,\n\\[\n(0, 1) = \\{\\{0\\}, \\{0, 1\\}\\} = \\{1, 2\\}.\n\\]\nThis is true, provable, and meaningless; so is \\(2 \\in 3\\). Mizar layers “soft types” over set theory; Metamath lives with the encoding.\nThe encoding hurts a checker in three ways:\n\nNonsense is well-formed. \\(2 \\in 3\\), \\(\\pi \\cap \\mathbb{N}\\) and “is \\(G\\) an element of \\(3\\)?” all have answers. A checker can reject a claim as unproved, never as meaningless.\nStructure is implicit. In \\(g \\cdot g^{-1} = e\\), the symbol \\(\\cdot\\) means a different set in each group. Context fixes it for a reader; a checker must be told.\nNo computation. \\(2 + 2 = 4\\) is a theorem about ordinals, not a calculation. Definitions are abbreviations, so formulas grow as they unfold.\n\nNone of this is an error in ZFC. It is the price of a one-sorted language: everything is a set, so the syntax cannot say what kind of thing anything is.",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#membership-is-proved-typing-is-checked",
+    "href": "notes/derivations-to-terms.html#membership-is-proved-typing-is-checked",
+    "title": "From Derivations to Terms",
+    "section": "Membership is proved; typing is checked",
+    "text": "Membership is proved; typing is checked\nIn ZFC, membership is a proposition proved from axioms; in type theory, typing is a judgment decided by an algorithm.\n\n\n\n\n\n\n\n\n\nZFC: membership\nType theory: typing\n\n\n\n\nStatus\na proposition, proved from axioms\na judgment, decided by an algorithm\n\n\nBasic form\n\\(x \\in y\\) is a formula for any two sets\n\\(a : A\\) is not a formula; the system checks it\n\n\nGroup elements\n“\\(g\\) is an element of \\(G\\)” needs a proof\n\\(g \\cdot g^{-1}\\) is well-formed only once \\(g : G\\) and \\(G\\) is a group\n\n\nCategory mistakes\njust a false (or true) statement\n\\(2 \\in 3\\) is rejected before any proof begins\n\n\n\nIn 1908, Russell’s theory of types and Zermelo’s axioms appeared in the same year. Mathematicians chose untyped sets; for a machine that checks every step, the balance tips toward types.",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#the-simply-typed-lambda-calculus",
+    "href": "notes/derivations-to-terms.html#the-simply-typed-lambda-calculus",
+    "title": "From Derivations to Terms",
+    "section": "The simply typed \\(\\lambda\\)-calculus",
+    "text": "The simply typed \\(\\lambda\\)-calculus\n\nFunctions as rules: \\(\\lambda\\)-notation\nIn set theory a function is a set of ordered pairs. The \\(\\lambda\\)-calculus takes functions as primitive: a function is a rule.\n\n\n\n\n\n\n\nExpression\nMeaning\n\n\n\n\n\\(x \\mapsto x^2 + 1\\)\nthe usual notation\n\n\n\\(\\lambda x.\\, x^2 + 1\\)\n\\(\\lambda\\)-notation: “the function sending \\(x\\) to \\(x^2 + 1\\)”\n\n\n\\((\\lambda x.\\, x^2 + 1)\\, 3\\)\napplication: feed in the argument \\(3\\)\n\n\n\\(\\longrightarrow 3^2 + 1\\)\ncompute by substituting \\(3\\) for \\(x\\)\n\n\n\n\nAbstraction \\(\\lambda x.\\, t\\) turns an expression \\(t\\) into a function of \\(x\\).\nApplication \\(t\\, s\\) applies the function \\(t\\) to the argument \\(s\\). No parentheses: \\(f\\, a\\), not \\(f(a)\\).\n\nVariables are placeholders: \\(\\lambda x.\\, x + 1\\) and \\(\\lambda y.\\, y + 1\\) are the same function. With types we write \\(\\lambda x{:}\\mathbb{N}.\\, x^2 + 1\\), which says what inputs are allowed. Arithmetic is only for intuition: the pure calculus has nothing but variables, abstraction and application.\n\n\nTypes: what kind of thing a term is\n\\[\nA, B \\;::=\\; \\alpha \\;\\mid\\; A \\to B\n\\]\n\n\n\n\n\n\n\nSymbol\nReading\n\n\n\n\n\\(::=\\)\n“is defined to be one of the following” (grammar notation from computer science)\n\n\n\\(\\mid\\)\nseparates the alternatives\n\n\n\\(\\alpha\\)\na base type, from a fixed supply \\(\\alpha, \\beta, \\gamma, \\dots\\) of atomic types left unspecified; think \\(\\mathbb{N}\\), or a proposition letter\n\n\n\\(A \\to B\\)\nthe type of functions from \\(A\\) to \\(B\\)\n\n\n\\(A, B\\)\nstand for arbitrary types (metavariables)\n\n\n\nExamples: \\(\\alpha\\) is a base type; \\(\\alpha \\to \\beta\\) is the type of functions from \\(\\alpha\\) to \\(\\beta\\); \\((\\alpha \\to \\beta) \\to \\alpha\\) takes a function from \\(\\alpha\\) to \\(\\beta\\) and returns an \\(\\alpha\\); \\(\\alpha \\to \\beta \\to \\alpha\\) means \\(\\alpha \\to (\\beta \\to \\alpha)\\), since arrows associate to the right.\n\n\nTerms: variables, functions, applications\n\\[\nt, s \\;::=\\; x \\;\\mid\\; \\lambda x{:}A.\\, t \\;\\mid\\; t\\, s\n\\]\n\n\n\n\n\n\n\nTerm\nReading\n\n\n\n\n\\(x\\)\na variable, from an infinite supply \\(x, y, z, \\dots\\): a placeholder for an input\n\n\n\\(\\lambda x{:}A.\\, t\\)\nabstraction: the function taking an input \\(x\\) of type \\(A\\) to the result \\(t\\); the annotation \\(:A\\) says which inputs are allowed\n\n\n\\(t\\, s\\)\napplication: the function \\(t\\) applied to the argument \\(s\\)\n\n\n\n\nIn \\(\\lambda x{:}A.\\, f\\, x\\), the \\(\\lambda\\) binds \\(x\\); \\(f\\) is free.\nBound variables can be renamed: \\(\\lambda x{:}A.\\, x\\) and \\(\\lambda y{:}A.\\, y\\) are the same term.\nFree variables are unknowns. Before we can type \\(f\\, x\\), someone must tell us what \\(f\\) and \\(x\\) are: that is the job of a context.\n\nConventions: application associates to the left, so \\(t\\, s\\, u\\) means \\((t\\, s)\\, u\\). The body of a \\(\\lambda\\) extends as far right as possible, so \\(\\lambda x{:}A.\\, f\\, x\\) means \\(\\lambda x{:}A.\\, (f\\, x)\\).\n\n\nContexts and typing judgments\nA context \\(\\Gamma = x_1{:}A_1, \\dots, x_n{:}A_n\\) is a list of declarations “\\(x_i\\) has type \\(A_i\\)”: the assumptions a mathematician states first (“let \\(f : A \\to B\\) and \\(x \\in A\\)”). It may be empty. A judgment \\(\\Gamma \\vdash t : A\\) says “in context \\(\\Gamma\\), the term \\(t\\) has type \\(A\\)”. It is a claim about syntax, derived by the typing rules.\n\n\n\n\n\n\n\nJudgment\nIn words\n\n\n\n\n\\(f : A \\to B,\\ x : A \\vdash f\\, x : B\\)\napplying \\(f\\) to \\(x\\) gives an element of \\(B\\)\n\n\n\\(\\vdash \\lambda x{:}A.\\, x : A \\to A\\)\nthe identity on \\(A\\); no assumptions needed\n\n\n\\(\\vdash \\lambda x{:}A.\\, \\lambda y{:}B.\\, x : A \\to B \\to A\\)\ntake \\(x\\), then \\(y\\); ignore \\(y\\) and return \\(x\\)\n\n\n\\(x : A \\vdash x\\, x\\): no type\n\\(x\\) is not an (abstract) function, so it cannot be applied to itself\n\n\n\nTypes classify terms, and terms mention types (in \\(\\lambda x{:}A\\)): the shape of a term decides which type it can have.\n\n\nTyping rules\n\\[\n\\frac{x{:}A \\in \\Gamma}{\\Gamma \\vdash x : A}\\;(\\text{Variable})\n\\qquad\n\\frac{\\Gamma, x{:}A \\vdash t : B}{\\Gamma \\vdash \\lambda x{:}A.\\, t : A \\to B}\\;(\\to\\text{I})\n\\qquad\n\\frac{\\Gamma \\vdash t : A \\to B \\quad \\Gamma \\vdash s : A}{\\Gamma \\vdash t\\, s : B}\\;(\\to\\text{E})\n\\]\nThe rules are syntax-directed: the outermost form of \\(t\\) determines the only rule that can end a derivation of \\(\\Gamma \\vdash t : T\\). So deciding whether a judgment is derivable is a short recursive algorithm, and the derivation is just the term.\n\n\nComputation: \\(\\beta\\)-reduction\n\\[\n(\\lambda x{:}A.\\, t)\\, s \\;\\longrightarrow_\\beta\\; t[s/x]\n\\]\n\nSubject reduction. If \\(\\Gamma \\vdash t : A\\) and \\(t \\longrightarrow t'\\), then \\(\\Gamma \\vdash t' : A\\). Computing never changes the type.\nStrong normalization. Every reduction sequence from a typable term is finite (Tait, 1967).\nConfluence. Church–Rosser: the order of reductions does not matter, so every typable term has a unique normal form.",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#curryhoward-propositions-as-types",
+    "href": "notes/derivations-to-terms.html#curryhoward-propositions-as-types",
+    "title": "From Derivations to Terms",
+    "section": "Curry–Howard: propositions as types",
+    "text": "Curry–Howard: propositions as types\nImplicational intuitionistic logic is the simply typed \\(\\lambda\\)-calculus: one system, read two ways. Curry (1934, 1958) saw it for combinators and Hilbert axioms; Howard (notes 1969, published 1980) for natural deduction.\n\n\n\n\n\n\n\nLogic\nSimply typed \\(\\lambda\\)-calculus\n\n\n\n\nproposition \\(A\\)\ntype \\(A\\)\n\n\nproof of \\(A\\) from assumptions \\(\\Gamma\\)\nterm \\(t\\) with \\(\\Gamma \\vdash t : A\\)\n\n\nassumption\nvariable\n\n\n\\(\\to\\)-introduction (discharge)\n\\(\\lambda\\)-abstraction\n\n\n\\(\\to\\)-elimination (modus ponens)\napplication\n\n\ndetour: introduce, then eliminate\n\\(\\beta\\)-redex \\((\\lambda x{:}A.\\, t)\\, s\\)\n\n\nnormalizing a proof (cut elimination)\n\\(\\beta\\)-reduction\n\n\n\n\nOne derivation, read twice\nA typing derivation, where \\(\\Gamma = a : A,\\ f : A \\to B\\) and the two leaves are instances of the variable rule:\n\\[\n\\dfrac{\\dfrac{\\dfrac{\\Gamma \\vdash f : A \\to B \\qquad \\Gamma \\vdash a : A}{\\Gamma \\vdash f\\,a : B}\\,{\\to}\\mathrm{E}}{a{:}A \\vdash \\lambda f{:}A \\to B.\\, f\\,a : (A \\to B) \\to B}\\,{\\to}\\mathrm{I}}{\\vdash \\lambda a{:}A.\\, \\lambda f{:}A \\to B.\\, f\\,a : A \\to (A \\to B) \\to B}\\,{\\to}\\mathrm{I}\n\\]\nThe same proof with the terms erased, as natural deduction (brackets mark discharged assumptions):\n\\[\n\\dfrac{\\dfrac{\\dfrac{[A \\to B]^2 \\qquad [A]^1}{B}\\,{\\to}\\mathrm{E}}{(A \\to B) \\to B}\\,{\\to}\\mathrm{I}^2}{A \\to (A \\to B) \\to B}\\,{\\to}\\mathrm{I}^1\n\\]\nErase the terms and the typing derivation is a natural deduction proof. Variables are the assumptions, each \\(\\lambda\\) discharges one, application is modus ponens, and the whole proof is recorded in the term \\(\\lambda a{:}A.\\, \\lambda f{:}A \\to B.\\, f\\, a\\).\n\n\nPropositions as types in Lean\n-- a theorem\ntheorem mp (A B : Prop) : A → (A → B) → B :=\n  fun a f =&gt; f a\n\n-- a program with the same code\ndef applyTo (α β : Type) : α → (α → β) → β :=\n  fun a f =&gt; f a\n\n-- tactics build the same term\ntheorem mp' (A B : Prop) : A → (A → B) → B := by\n  intro a f\n  exact f a\n\n#print mp'   -- fun A B a f =&gt; f a\n\nA : Prop is a type. An element a : A is a proof of A.\nintro a f is \\(\\to\\)-introduction twice: it puts a : A and f : A → B into the context.\nexact f a is \\(\\to\\)-elimination: application.\n#print shows the term the tactics built. The kernel checks that term, not the script.\n\n\n\nProof checking is type checking\n\\(\\mathrm{infer}(\\Gamma, t)\\) computes the type of \\(t\\) in context \\(\\Gamma\\), or fails if \\(t\\) has none.\n\\[\n\\begin{aligned}\n\\mathrm{infer}(\\Gamma, x) &= A, && \\text{if } x{:}A \\in \\Gamma\\\\\n\\mathrm{infer}(\\Gamma, \\lambda x{:}A.\\, t) &= A \\to \\mathrm{infer}((\\Gamma, x{:}A), t)\\\\\n\\mathrm{infer}(\\Gamma, t\\, s) &= B, && \\text{if } \\mathrm{infer}(\\Gamma, t) = A \\to B \\text{ and } \\mathrm{infer}(\\Gamma, s) = A\\\\\n\\mathrm{check}(\\Gamma, t, A) &\\iff \\mathrm{infer}(\\Gamma, t) = A\n\\end{aligned}\n\\]\n\nDecidable and fast: one pass over the term.\nThe term is the certificate: anyone can recheck it with a short program.",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#three-foundations-for-checkers",
+    "href": "notes/derivations-to-terms.html#three-foundations-for-checkers",
+    "title": "From Derivations to Terms",
+    "section": "Three foundations for checkers",
+    "text": "Three foundations for checkers\nSet theory, simple type theory and dependent type theory all support working proof checkers; they differ in what proofs are and where the friction lies.\n\n\n\n\n\n\n\n\n\n\nSet theory\nSimple type theory (HOL)\nDependent type theory\n\n\n\n\nSystems\nMetamath, Mizar, Isabelle/ZF\nHOL Light, HOL4, Isabelle/HOL\nLean, Rocq, Agda\n\n\nObjects\nuntyped sets\nterms of simple types\nterms of dependent types\n\n\nProofs\nderivations, outside the language\nLCF rule applications, usually not stored\nterms inside the language\n\n\nComputation\nonly by proving\nby proved rewriting\nbuilt in: definitional equality\n\n\nFriction\nencodings, junk theorems\nno quantifying over types (“for all groups \\(G\\)”)\nequality, universes, decidability of checking\n\n\nLandmarks\nMizar Mathematical Library, Metamath set.mm\nFlyspeck (Kepler conjecture)\nFour Colour, Feit–Thompson (Rocq); Liquid Tensor (Lean)\n\n\n\n\nWhat types buy, and what they cost\n\n\n\n\n\n\n\nWhat types buy\nWhat they cost\n\n\n\n\nCategory errors become type errors: \\(2 \\in 3\\) is not even well-formed.\nJunk values replace junk theorems: in Lean, \\(1 / 0 = 0\\).\n\n\nStructures and definitions are first-class objects, not encodings.\nEquality splits into definitional and propositional (dependent types).\n\n\nProofs are data: stored, exchanged, rechecked independently.\nIntuitionistic by default; classical reasoning enters as axioms.\n\n\nComputation lives inside the logic.\nConsistency and decidability of checking become hard theorems (dependent types).",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
+  },
+  {
+    "objectID": "notes/derivations-to-terms.html#takeaways",
+    "href": "notes/derivations-to-terms.html#takeaways",
+    "title": "From Derivations to Terms",
+    "section": "Takeaways",
+    "text": "Takeaways\n\nUntyped sets make nonsense well-formed; types put the kind of every object into the syntax, where a machine can check it.\nIn typed \\(\\lambda\\)-calculus, proofs are terms and checking is type checking, so certificates come for free.\nCurry–Howard: assumptions are variables, modus ponens is application, cut elimination is \\(\\beta\\)-reduction.\n\nNext time: dependent types. When types may depend on terms, \\(\\forall\\) becomes \\(\\Pi\\) and \\(\\exists\\) becomes \\(\\Sigma\\).",
+    "crumbs": [
+      "Proof Checkers and Type Theory",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>From Derivations to Terms</span>"
+    ]
   }
 ]

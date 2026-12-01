@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jan Reimann">
+
+<title>From Derivations to Terms – Math 558 · Foundations of Mathematics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notes/topos-vs-zfc.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-35e752d80b23a5d07fffdd0e6288f8de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/derivations-to-terms.html">Proof Checkers and Type Theory</a></li><li class="breadcrumb-item"><a href="../notes/derivations-to-terms.html"><span class="chapter-title">From Derivations to Terms</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Math 558 · Foundations of Mathematics</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Foundations of Mathematics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">The Foundational Crisis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/lec01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Foundations of Mathematics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/lec02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Foundational Crisis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">ZFC as a Foundational Theory</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/zfc-as-a-foundation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">ZFC as a Foundational Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/first-consequences.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">First Consequences of the ZFC Axioms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/relations-and-functions.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Relations and Functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/ordinals.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ordinals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/recursion.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Induction and Recursion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/AC.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The Axiom of Choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/cardinals.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cardinals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/models.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Models of Set Theory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/large_cardinals.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cofinality and Inaccessible Cardinals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/incompleteness-consistency-strength.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Incompleteness and Consistency Strength</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">The View from Category Theory - Topoi</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/abstract-sets-and-mappings.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Abstract Sets and Mappings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/parts-functors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Parts, Characteristic Functions, and Inverse Images</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/finite-limits.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Finite Limits and Colimits</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/exponentials.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mapping Sets and Exponentials</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/topos-examples.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">A Gallery of Topoi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/presheaves-sheaves.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Presheaves and Sheaves: A First Look</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/topos-logic.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topoi and Intuitionistic Logic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/topos-vs-zfc.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topos Theory and ZFC</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Proof Checkers and Type Theory</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/derivations-to-terms.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">From Derivations to Terms</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#where-we-are" id="toc-where-we-are" class="nav-link active" data-scroll-target="#where-we-are">Where we are</a></li>
+  <li><a href="#zfc-as-written-vs.-zfc-as-checked" id="toc-zfc-as-written-vs.-zfc-as-checked" class="nav-link" data-scroll-target="#zfc-as-written-vs.-zfc-as-checked">ZFC as written vs.&nbsp;ZFC as checked</a></li>
+  <li><a href="#membership-is-proved-typing-is-checked" id="toc-membership-is-proved-typing-is-checked" class="nav-link" data-scroll-target="#membership-is-proved-typing-is-checked">Membership is proved; typing is checked</a></li>
+  <li><a href="#the-simply-typed-lambda-calculus" id="toc-the-simply-typed-lambda-calculus" class="nav-link" data-scroll-target="#the-simply-typed-lambda-calculus">The simply typed <span class="math inline">\(\lambda\)</span>-calculus</a>
+  <ul class="collapse">
+  <li><a href="#functions-as-rules-lambda-notation" id="toc-functions-as-rules-lambda-notation" class="nav-link" data-scroll-target="#functions-as-rules-lambda-notation">Functions as rules: <span class="math inline">\(\lambda\)</span>-notation</a></li>
+  <li><a href="#types-what-kind-of-thing-a-term-is" id="toc-types-what-kind-of-thing-a-term-is" class="nav-link" data-scroll-target="#types-what-kind-of-thing-a-term-is">Types: what kind of thing a term is</a></li>
+  <li><a href="#terms-variables-functions-applications" id="toc-terms-variables-functions-applications" class="nav-link" data-scroll-target="#terms-variables-functions-applications">Terms: variables, functions, applications</a></li>
+  <li><a href="#contexts-and-typing-judgments" id="toc-contexts-and-typing-judgments" class="nav-link" data-scroll-target="#contexts-and-typing-judgments">Contexts and typing judgments</a></li>
+  <li><a href="#typing-rules" id="toc-typing-rules" class="nav-link" data-scroll-target="#typing-rules">Typing rules</a></li>
+  <li><a href="#computation-beta-reduction" id="toc-computation-beta-reduction" class="nav-link" data-scroll-target="#computation-beta-reduction">Computation: <span class="math inline">\(\beta\)</span>-reduction</a></li>
+  </ul></li>
+  <li><a href="#curryhoward-propositions-as-types" id="toc-curryhoward-propositions-as-types" class="nav-link" data-scroll-target="#curryhoward-propositions-as-types">Curry–Howard: propositions as types</a>
+  <ul class="collapse">
+  <li><a href="#one-derivation-read-twice" id="toc-one-derivation-read-twice" class="nav-link" data-scroll-target="#one-derivation-read-twice">One derivation, read twice</a></li>
+  <li><a href="#propositions-as-types-in-lean" id="toc-propositions-as-types-in-lean" class="nav-link" data-scroll-target="#propositions-as-types-in-lean">Propositions as types in Lean</a></li>
+  <li><a href="#proof-checking-is-type-checking" id="toc-proof-checking-is-type-checking" class="nav-link" data-scroll-target="#proof-checking-is-type-checking">Proof checking is type checking</a></li>
+  </ul></li>
+  <li><a href="#three-foundations-for-checkers" id="toc-three-foundations-for-checkers" class="nav-link" data-scroll-target="#three-foundations-for-checkers">Three foundations for checkers</a>
+  <ul class="collapse">
+  <li><a href="#what-types-buy-and-what-they-cost" id="toc-what-types-buy-and-what-they-cost" class="nav-link" data-scroll-target="#what-types-buy-and-what-they-cost">What types buy, and what they cost</a></li>
+  </ul></li>
+  <li><a href="#takeaways" id="toc-takeaways" class="nav-link" data-scroll-target="#takeaways">Takeaways</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/derivations-to-terms.html">Proof Checkers and Type Theory</a></li><li class="breadcrumb-item"><a href="../notes/derivations-to-terms.html"><span class="chapter-title">From Derivations to Terms</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">From Derivations to Terms</span></h1>
+<p class="subtitle lead">Why type theory for proof checkers?</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Jan Reimann </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Penn State — Math 558
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="box">
+<p>In typed <span class="math inline">\(\lambda\)</span>-calculus a proof is a term whose type is its theorem, so checking a proof means checking a type. This first of six lectures on proof assistants argues why that makes type theory, not set theory, the natural language for a proof checker. The guiding judgment is <span class="math inline">\(\Gamma \vdash t : A\)</span>: “<span class="math inline">\(t\)</span> is a proof of <span class="math inline">\(A\)</span> from assumptions <span class="math inline">\(\Gamma\)</span>”.</p>
+</div>
+<section id="where-we-are" class="level2">
+<h2 class="anchored" data-anchor-id="where-we-are">Where we are</h2>
+<p>The computability unit left three facts about formal proof:</p>
+<ul>
+<li><strong>Checking is decidable.</strong> For decidable <span class="math inline">\(\Gamma\)</span>, the relation <span class="math inline">\(\mathrm{Prf}_\Gamma(d, \varphi)\)</span>, “<span class="math inline">\(d\)</span> is a derivation of <span class="math inline">\(\varphi\)</span> from <span class="math inline">\(\Gamma\)</span>”, is decidable, even primitive recursive.</li>
+<li><strong>Provability is only r.e.</strong> <span class="math inline">\(\mathrm{Thm}_T = \{ \varphi : \exists d\, \mathrm{Prf}_T(d, \varphi) \}\)</span> is <span class="math inline">\(\Sigma_1\)</span>. For consistent <span class="math inline">\(T \supseteq Q\)</span> it is creative, hence undecidable (Church, Gödel).</li>
+<li><strong>Semantics is out of reach.</strong> By Rice’s theorem, no nontrivial property of the function a program computes is decidable, including “this program is a correct proof checker”.</li>
+</ul>
+<p>The question for today: what should the trusted core of a proof checker look like, and in what language should proofs be written? A foundation for a checker should provide four things:</p>
+<ol type="1">
+<li><strong>Decidable certificates.</strong> Checking a proof is mechanical. Every standard foundation has this; it is the floor, not the goal.</li>
+<li><strong>A small trusted core.</strong> Few primitive rules, so the code everyone must trust can be audited, or even verified.</li>
+<li><strong>Proofs at human scale.</strong> Definitions, structures and automation must make real mathematics feasible to write down.</li>
+<li><strong>Readable statements.</strong> A human must be able to tell what was actually proved (Pollack’s question).</li>
+</ol>
+</section>
+<section id="zfc-as-written-vs.-zfc-as-checked" class="level2">
+<h2 class="anchored" data-anchor-id="zfc-as-written-vs.-zfc-as-checked">ZFC as written vs.&nbsp;ZFC as checked</h2>
+<p>A mathematician writes: “Let <span class="math inline">\(G\)</span> be a group and <span class="math inline">\(g \in G\)</span>. Then <span class="math inline">\(g \cdot g^{-1} = e\)</span>.” A checker for ZFC sees only sets. “<span class="math inline">\(G\)</span> is a group” unfolds to <span class="math inline">\(\exists S\, \exists m\, \exists e\, (G = ((S, m), e) \wedge \dots)\)</span>, with ordered pairs coded as <span class="math inline">\((a, b) := \{\{a\}, \{a, b\}\}\)</span>, functions as sets of pairs, and numbers as von Neumann ordinals.</p>
+<p>The encoding produces junk theorems. With von Neumann numerals,</p>
+<p><span class="math display">\[
+(0, 1) = \{\{0\}, \{0, 1\}\} = \{1, 2\}.
+\]</span></p>
+<p>This is true, provable, and meaningless; so is <span class="math inline">\(2 \in 3\)</span>. Mizar layers “soft types” over set theory; Metamath lives with the encoding.</p>
+<p>The encoding hurts a checker in three ways:</p>
+<ul>
+<li><strong>Nonsense is well-formed.</strong> <span class="math inline">\(2 \in 3\)</span>, <span class="math inline">\(\pi \cap \mathbb{N}\)</span> and “is <span class="math inline">\(G\)</span> an element of <span class="math inline">\(3\)</span>?” all have answers. A checker can reject a claim as unproved, never as meaningless.</li>
+<li><strong>Structure is implicit.</strong> In <span class="math inline">\(g \cdot g^{-1} = e\)</span>, the symbol <span class="math inline">\(\cdot\)</span> means a different set in each group. Context fixes it for a reader; a checker must be told.</li>
+<li><strong>No computation.</strong> <span class="math inline">\(2 + 2 = 4\)</span> is a theorem about ordinals, not a calculation. Definitions are abbreviations, so formulas grow as they unfold.</li>
+</ul>
+<p>None of this is an error in ZFC. It is the price of a one-sorted language: everything is a set, so the syntax cannot say what kind of thing anything is.</p>
+</section>
+<section id="membership-is-proved-typing-is-checked" class="level2">
+<h2 class="anchored" data-anchor-id="membership-is-proved-typing-is-checked">Membership is proved; typing is checked</h2>
+<p>In ZFC, membership is a proposition proved from axioms; in type theory, typing is a judgment decided by an algorithm.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>ZFC: membership</th>
+<th>Type theory: typing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Status</td>
+<td>a proposition, proved from axioms</td>
+<td>a judgment, decided by an algorithm</td>
+</tr>
+<tr class="even">
+<td>Basic form</td>
+<td><span class="math inline">\(x \in y\)</span> is a formula for any two sets</td>
+<td><span class="math inline">\(a : A\)</span> is not a formula; the system checks it</td>
+</tr>
+<tr class="odd">
+<td>Group elements</td>
+<td>“<span class="math inline">\(g\)</span> is an element of <span class="math inline">\(G\)</span>” needs a proof</td>
+<td><span class="math inline">\(g \cdot g^{-1}\)</span> is well-formed only once <span class="math inline">\(g : G\)</span> and <span class="math inline">\(G\)</span> is a group</td>
+</tr>
+<tr class="even">
+<td>Category mistakes</td>
+<td>just a false (or true) statement</td>
+<td><span class="math inline">\(2 \in 3\)</span> is rejected before any proof begins</td>
+</tr>
+</tbody>
+</table>
+<p>In 1908, Russell’s theory of types and Zermelo’s axioms appeared in the same year. Mathematicians chose untyped sets; for a machine that checks every step, the balance tips toward types.</p>
+</section>
+<section id="the-simply-typed-lambda-calculus" class="level2">
+<h2 class="anchored" data-anchor-id="the-simply-typed-lambda-calculus">The simply typed <span class="math inline">\(\lambda\)</span>-calculus</h2>
+<section id="functions-as-rules-lambda-notation" class="level3">
+<h3 class="anchored" data-anchor-id="functions-as-rules-lambda-notation">Functions as rules: <span class="math inline">\(\lambda\)</span>-notation</h3>
+<p>In set theory a function is a set of ordered pairs. The <span class="math inline">\(\lambda\)</span>-calculus takes functions as primitive: a function is a rule.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x \mapsto x^2 + 1\)</span></td>
+<td>the usual notation</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\lambda x.\, x^2 + 1\)</span></td>
+<td><span class="math inline">\(\lambda\)</span>-notation: “the function sending <span class="math inline">\(x\)</span> to <span class="math inline">\(x^2 + 1\)</span>”</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\((\lambda x.\, x^2 + 1)\, 3\)</span></td>
+<td>application: feed in the argument <span class="math inline">\(3\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\longrightarrow 3^2 + 1\)</span></td>
+<td>compute by substituting <span class="math inline">\(3\)</span> for <span class="math inline">\(x\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Abstraction</strong> <span class="math inline">\(\lambda x.\, t\)</span> turns an expression <span class="math inline">\(t\)</span> into a function of <span class="math inline">\(x\)</span>.</li>
+<li><strong>Application</strong> <span class="math inline">\(t\, s\)</span> applies the function <span class="math inline">\(t\)</span> to the argument <span class="math inline">\(s\)</span>. No parentheses: <span class="math inline">\(f\, a\)</span>, not <span class="math inline">\(f(a)\)</span>.</li>
+</ul>
+<p>Variables are placeholders: <span class="math inline">\(\lambda x.\, x + 1\)</span> and <span class="math inline">\(\lambda y.\, y + 1\)</span> are the same function. With types we write <span class="math inline">\(\lambda x{:}\mathbb{N}.\, x^2 + 1\)</span>, which says what inputs are allowed. Arithmetic is only for intuition: the pure calculus has nothing but variables, abstraction and application.</p>
+</section>
+<section id="types-what-kind-of-thing-a-term-is" class="level3">
+<h3 class="anchored" data-anchor-id="types-what-kind-of-thing-a-term-is">Types: what kind of thing a term is</h3>
+<p><span class="math display">\[
+A, B \;::=\; \alpha \;\mid\; A \to B
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(::=\)</span></td>
+<td>“is defined to be one of the following” (grammar notation from computer science)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mid\)</span></td>
+<td>separates the alternatives</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\alpha\)</span></td>
+<td>a base type, from a fixed supply <span class="math inline">\(\alpha, \beta, \gamma, \dots\)</span> of atomic types left unspecified; think <span class="math inline">\(\mathbb{N}\)</span>, or a proposition letter</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A \to B\)</span></td>
+<td>the type of functions from <span class="math inline">\(A\)</span> to <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(A, B\)</span></td>
+<td>stand for arbitrary types (metavariables)</td>
+</tr>
+</tbody>
+</table>
+<p>Examples: <span class="math inline">\(\alpha\)</span> is a base type; <span class="math inline">\(\alpha \to \beta\)</span> is the type of functions from <span class="math inline">\(\alpha\)</span> to <span class="math inline">\(\beta\)</span>; <span class="math inline">\((\alpha \to \beta) \to \alpha\)</span> takes a function from <span class="math inline">\(\alpha\)</span> to <span class="math inline">\(\beta\)</span> and returns an <span class="math inline">\(\alpha\)</span>; <span class="math inline">\(\alpha \to \beta \to \alpha\)</span> means <span class="math inline">\(\alpha \to (\beta \to \alpha)\)</span>, since arrows associate to the right.</p>
+</section>
+<section id="terms-variables-functions-applications" class="level3">
+<h3 class="anchored" data-anchor-id="terms-variables-functions-applications">Terms: variables, functions, applications</h3>
+<p><span class="math display">\[
+t, s \;::=\; x \;\mid\; \lambda x{:}A.\, t \;\mid\; t\, s
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\)</span></td>
+<td>a variable, from an infinite supply <span class="math inline">\(x, y, z, \dots\)</span>: a placeholder for an input</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\lambda x{:}A.\, t\)</span></td>
+<td>abstraction: the function taking an input <span class="math inline">\(x\)</span> of type <span class="math inline">\(A\)</span> to the result <span class="math inline">\(t\)</span>; the annotation <span class="math inline">\(:A\)</span> says which inputs are allowed</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t\, s\)</span></td>
+<td>application: the function <span class="math inline">\(t\)</span> applied to the argument <span class="math inline">\(s\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In <span class="math inline">\(\lambda x{:}A.\, f\, x\)</span>, the <span class="math inline">\(\lambda\)</span> binds <span class="math inline">\(x\)</span>; <span class="math inline">\(f\)</span> is free.</li>
+<li>Bound variables can be renamed: <span class="math inline">\(\lambda x{:}A.\, x\)</span> and <span class="math inline">\(\lambda y{:}A.\, y\)</span> are the same term.</li>
+<li>Free variables are unknowns. Before we can type <span class="math inline">\(f\, x\)</span>, someone must tell us what <span class="math inline">\(f\)</span> and <span class="math inline">\(x\)</span> are: that is the job of a context.</li>
+</ul>
+<p>Conventions: application associates to the left, so <span class="math inline">\(t\, s\, u\)</span> means <span class="math inline">\((t\, s)\, u\)</span>. The body of a <span class="math inline">\(\lambda\)</span> extends as far right as possible, so <span class="math inline">\(\lambda x{:}A.\, f\, x\)</span> means <span class="math inline">\(\lambda x{:}A.\, (f\, x)\)</span>.</p>
+</section>
+<section id="contexts-and-typing-judgments" class="level3">
+<h3 class="anchored" data-anchor-id="contexts-and-typing-judgments">Contexts and typing judgments</h3>
+<p>A context <span class="math inline">\(\Gamma = x_1{:}A_1, \dots, x_n{:}A_n\)</span> is a list of declarations “<span class="math inline">\(x_i\)</span> has type <span class="math inline">\(A_i\)</span>”: the assumptions a mathematician states first (“let <span class="math inline">\(f : A \to B\)</span> and <span class="math inline">\(x \in A\)</span>”). It may be empty. A judgment <span class="math inline">\(\Gamma \vdash t : A\)</span> says “in context <span class="math inline">\(\Gamma\)</span>, the term <span class="math inline">\(t\)</span> has type <span class="math inline">\(A\)</span>”. It is a claim about syntax, derived by the typing rules.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Judgment</th>
+<th>In words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(f : A \to B,\ x : A \vdash f\, x : B\)</span></td>
+<td>applying <span class="math inline">\(f\)</span> to <span class="math inline">\(x\)</span> gives an element of <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\vdash \lambda x{:}A.\, x : A \to A\)</span></td>
+<td>the identity on <span class="math inline">\(A\)</span>; no assumptions needed</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\vdash \lambda x{:}A.\, \lambda y{:}B.\, x : A \to B \to A\)</span></td>
+<td>take <span class="math inline">\(x\)</span>, then <span class="math inline">\(y\)</span>; ignore <span class="math inline">\(y\)</span> and return <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x : A \vdash x\, x\)</span>: no type</td>
+<td><span class="math inline">\(x\)</span> is not an (abstract) function, so it cannot be applied to itself</td>
+</tr>
+</tbody>
+</table>
+<p>Types classify terms, and terms mention types (in <span class="math inline">\(\lambda x{:}A\)</span>): the shape of a term decides which type it can have.</p>
+</section>
+<section id="typing-rules" class="level3">
+<h3 class="anchored" data-anchor-id="typing-rules">Typing rules</h3>
+<p><span class="math display">\[
+\frac{x{:}A \in \Gamma}{\Gamma \vdash x : A}\;(\text{Variable})
+\qquad
+\frac{\Gamma, x{:}A \vdash t : B}{\Gamma \vdash \lambda x{:}A.\, t : A \to B}\;(\to\text{I})
+\qquad
+\frac{\Gamma \vdash t : A \to B \quad \Gamma \vdash s : A}{\Gamma \vdash t\, s : B}\;(\to\text{E})
+\]</span></p>
+<p>The rules are syntax-directed: the outermost form of <span class="math inline">\(t\)</span> determines the only rule that can end a derivation of <span class="math inline">\(\Gamma \vdash t : T\)</span>. So deciding whether a judgment is derivable is a short recursive algorithm, and the derivation is just the term.</p>
+</section>
+<section id="computation-beta-reduction" class="level3">
+<h3 class="anchored" data-anchor-id="computation-beta-reduction">Computation: <span class="math inline">\(\beta\)</span>-reduction</h3>
+<p><span class="math display">\[
+(\lambda x{:}A.\, t)\, s \;\longrightarrow_\beta\; t[s/x]
+\]</span></p>
+<ul>
+<li><strong>Subject reduction.</strong> If <span class="math inline">\(\Gamma \vdash t : A\)</span> and <span class="math inline">\(t \longrightarrow t'\)</span>, then <span class="math inline">\(\Gamma \vdash t' : A\)</span>. Computing never changes the type.</li>
+<li><strong>Strong normalization.</strong> Every reduction sequence from a typable term is finite (Tait, 1967).</li>
+<li><strong>Confluence.</strong> Church–Rosser: the order of reductions does not matter, so every typable term has a unique normal form.</li>
+</ul>
+</section>
+</section>
+<section id="curryhoward-propositions-as-types" class="level2">
+<h2 class="anchored" data-anchor-id="curryhoward-propositions-as-types">Curry–Howard: propositions as types</h2>
+<p>Implicational intuitionistic logic is the simply typed <span class="math inline">\(\lambda\)</span>-calculus: one system, read two ways. Curry (1934, 1958) saw it for combinators and Hilbert axioms; Howard (notes 1969, published 1980) for natural deduction.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Logic</th>
+<th>Simply typed <span class="math inline">\(\lambda\)</span>-calculus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>proposition <span class="math inline">\(A\)</span></td>
+<td>type <span class="math inline">\(A\)</span></td>
+</tr>
+<tr class="even">
+<td>proof of <span class="math inline">\(A\)</span> from assumptions <span class="math inline">\(\Gamma\)</span></td>
+<td>term <span class="math inline">\(t\)</span> with <span class="math inline">\(\Gamma \vdash t : A\)</span></td>
+</tr>
+<tr class="odd">
+<td>assumption</td>
+<td>variable</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\to\)</span>-introduction (discharge)</td>
+<td><span class="math inline">\(\lambda\)</span>-abstraction</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\to\)</span>-elimination (modus ponens)</td>
+<td>application</td>
+</tr>
+<tr class="even">
+<td>detour: introduce, then eliminate</td>
+<td><span class="math inline">\(\beta\)</span>-redex <span class="math inline">\((\lambda x{:}A.\, t)\, s\)</span></td>
+</tr>
+<tr class="odd">
+<td>normalizing a proof (cut elimination)</td>
+<td><span class="math inline">\(\beta\)</span>-reduction</td>
+</tr>
+</tbody>
+</table>
+<section id="one-derivation-read-twice" class="level3">
+<h3 class="anchored" data-anchor-id="one-derivation-read-twice">One derivation, read twice</h3>
+<p>A typing derivation, where <span class="math inline">\(\Gamma = a : A,\ f : A \to B\)</span> and the two leaves are instances of the variable rule:</p>
+<p><span class="math display">\[
+\dfrac{\dfrac{\dfrac{\Gamma \vdash f : A \to B \qquad \Gamma \vdash a : A}{\Gamma \vdash f\,a : B}\,{\to}\mathrm{E}}{a{:}A \vdash \lambda f{:}A \to B.\, f\,a : (A \to B) \to B}\,{\to}\mathrm{I}}{\vdash \lambda a{:}A.\, \lambda f{:}A \to B.\, f\,a : A \to (A \to B) \to B}\,{\to}\mathrm{I}
+\]</span></p>
+<p>The same proof with the terms erased, as natural deduction (brackets mark discharged assumptions):</p>
+<p><span class="math display">\[
+\dfrac{\dfrac{\dfrac{[A \to B]^2 \qquad [A]^1}{B}\,{\to}\mathrm{E}}{(A \to B) \to B}\,{\to}\mathrm{I}^2}{A \to (A \to B) \to B}\,{\to}\mathrm{I}^1
+\]</span></p>
+<p>Erase the terms and the typing derivation is a natural deduction proof. Variables are the assumptions, each <span class="math inline">\(\lambda\)</span> discharges one, application is modus ponens, and the whole proof is recorded in the term <span class="math inline">\(\lambda a{:}A.\, \lambda f{:}A \to B.\, f\, a\)</span>.</p>
+</section>
+<section id="propositions-as-types-in-lean" class="level3">
+<h3 class="anchored" data-anchor-id="propositions-as-types-in-lean">Propositions as types in Lean</h3>
+<pre class="lean"><code>-- a theorem
+theorem mp (A B : Prop) : A → (A → B) → B :=
+  fun a f =&gt; f a
+
+-- a program with the same code
+def applyTo (α β : Type) : α → (α → β) → β :=
+  fun a f =&gt; f a
+
+-- tactics build the same term
+theorem mp' (A B : Prop) : A → (A → B) → B := by
+  intro a f
+  exact f a
+
+#print mp'   -- fun A B a f =&gt; f a</code></pre>
+<ul>
+<li><code>A : Prop</code> is a type. An element <code>a : A</code> is a proof of <code>A</code>.</li>
+<li><code>intro a f</code> is <span class="math inline">\(\to\)</span>-introduction twice: it puts <code>a : A</code> and <code>f : A → B</code> into the context.</li>
+<li><code>exact f a</code> is <span class="math inline">\(\to\)</span>-elimination: application.</li>
+<li><code>#print</code> shows the term the tactics built. The kernel checks that term, not the script.</li>
+</ul>
+</section>
+<section id="proof-checking-is-type-checking" class="level3">
+<h3 class="anchored" data-anchor-id="proof-checking-is-type-checking">Proof checking is type checking</h3>
+<p><span class="math inline">\(\mathrm{infer}(\Gamma, t)\)</span> computes the type of <span class="math inline">\(t\)</span> in context <span class="math inline">\(\Gamma\)</span>, or fails if <span class="math inline">\(t\)</span> has none.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathrm{infer}(\Gamma, x) &amp;= A, &amp;&amp; \text{if } x{:}A \in \Gamma\\
+\mathrm{infer}(\Gamma, \lambda x{:}A.\, t) &amp;= A \to \mathrm{infer}((\Gamma, x{:}A), t)\\
+\mathrm{infer}(\Gamma, t\, s) &amp;= B, &amp;&amp; \text{if } \mathrm{infer}(\Gamma, t) = A \to B \text{ and } \mathrm{infer}(\Gamma, s) = A\\
+\mathrm{check}(\Gamma, t, A) &amp;\iff \mathrm{infer}(\Gamma, t) = A
+\end{aligned}
+\]</span></p>
+<ul>
+<li><strong>Decidable and fast:</strong> one pass over the term.</li>
+<li><strong>The term is the certificate:</strong> anyone can recheck it with a short program.</li>
+</ul>
+</section>
+</section>
+<section id="three-foundations-for-checkers" class="level2">
+<h2 class="anchored" data-anchor-id="three-foundations-for-checkers">Three foundations for checkers</h2>
+<p>Set theory, simple type theory and dependent type theory all support working proof checkers; they differ in what proofs are and where the friction lies.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Set theory</th>
+<th>Simple type theory (HOL)</th>
+<th>Dependent type theory</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Systems</td>
+<td>Metamath, Mizar, Isabelle/ZF</td>
+<td>HOL Light, HOL4, Isabelle/HOL</td>
+<td>Lean, Rocq, Agda</td>
+</tr>
+<tr class="even">
+<td>Objects</td>
+<td>untyped sets</td>
+<td>terms of simple types</td>
+<td>terms of dependent types</td>
+</tr>
+<tr class="odd">
+<td>Proofs</td>
+<td>derivations, outside the language</td>
+<td>LCF rule applications, usually not stored</td>
+<td>terms inside the language</td>
+</tr>
+<tr class="even">
+<td>Computation</td>
+<td>only by proving</td>
+<td>by proved rewriting</td>
+<td>built in: definitional equality</td>
+</tr>
+<tr class="odd">
+<td>Friction</td>
+<td>encodings, junk theorems</td>
+<td>no quantifying over types (“for all groups <span class="math inline">\(G\)</span>”)</td>
+<td>equality, universes, decidability of checking</td>
+</tr>
+<tr class="even">
+<td>Landmarks</td>
+<td>Mizar Mathematical Library, Metamath set.mm</td>
+<td>Flyspeck (Kepler conjecture)</td>
+<td>Four Colour, Feit–Thompson (Rocq); Liquid Tensor (Lean)</td>
+</tr>
+</tbody>
+</table>
+<section id="what-types-buy-and-what-they-cost" class="level3">
+<h3 class="anchored" data-anchor-id="what-types-buy-and-what-they-cost">What types buy, and what they cost</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What types buy</th>
+<th>What they cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Category errors become type errors: <span class="math inline">\(2 \in 3\)</span> is not even well-formed.</td>
+<td>Junk values replace junk theorems: in Lean, <span class="math inline">\(1 / 0 = 0\)</span>.</td>
+</tr>
+<tr class="even">
+<td>Structures and definitions are first-class objects, not encodings.</td>
+<td>Equality splits into definitional and propositional (dependent types).</td>
+</tr>
+<tr class="odd">
+<td>Proofs are data: stored, exchanged, rechecked independently.</td>
+<td>Intuitionistic by default; classical reasoning enters as axioms.</td>
+</tr>
+<tr class="even">
+<td>Computation lives inside the logic.</td>
+<td>Consistency and decidability of checking become hard theorems (dependent types).</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
+<ol type="1">
+<li>Untyped sets make nonsense well-formed; types put the kind of every object into the syntax, where a machine can check it.</li>
+<li>In typed <span class="math inline">\(\lambda\)</span>-calculus, proofs are terms and checking is type checking, so certificates come for free.</li>
+<li>Curry–Howard: assumptions are variables, modus ponens is application, cut elimination is <span class="math inline">\(\beta\)</span>-reduction.</li>
+</ol>
+<p>Next time: dependent types. When types may depend on terms, <span class="math inline">\(\forall\)</span> becomes <span class="math inline">\(\Pi\)</span> and <span class="math inline">\(\exists\)</span> becomes <span class="math inline">\(\Sigma\)</span>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../notes/topos-vs-zfc.html" class="pagination-link" aria-label="Topos Theory and ZFC">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Topos Theory and ZFC</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
