@@ -37,6 +37,10 @@ book:
         - notes/presheaves-sheaves.qmd
         - notes/topos-logic.qmd
         - notes/topos-vs-zfc.qmd
+    - part: Proof Checkers and Type Theory
+      chapters:
+        - notes/derivations-to-terms.qmd
+
 
       # # - href: notes/topos-examples.qmd
       # #   text: "16 · Topos Examples"
